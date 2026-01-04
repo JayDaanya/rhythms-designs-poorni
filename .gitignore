@@ -1,0 +1,21 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary Files
+*.log
+*.tmp
+.cache/
+
+# Optional: Uncomment if you want to exclude images during development
+# images/
+# *.jpg
+# *.png
+# *.gif
