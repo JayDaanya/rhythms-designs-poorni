@@ -6,6 +6,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 meta = json.load(open(os.path.join(HERE, 'out', 'cues.json')))
 SR = 44100
+SFX_ONLY = os.environ.get('SFX_ONLY') == '1'  # leave room for music added in a phone editor
 DUR = meta['dur']
 N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
@@ -129,8 +130,9 @@ def groove(start, end, intensity=1.0):
         bar += 1
 
 
-groove(24.15, 60.0, 1.0)
-groove(66.4, 81.9, 1.1)
+if not SFX_ONLY:
+    groove(24.15, 60.0, 1.0)
+    groove(66.4, 81.9, 1.1)
 # tension ticks during the trash talk
 for k in range(12):
     add(tick(), 60.0 + k * 0.5, 0.6)
@@ -145,8 +147,9 @@ drone *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.15 * t)
 env = np.clip(t / 3, 0, 1) * (1 - np.clip((t - 81.8) / 0.4, 0, 1))
 drone_env = env * np.where((t > 24) & (t < 60), 0.6, 1.0)
 low_noise = smooth(rng.standard_normal(N), 60) * 1.5
-L += (drone + low_noise) * drone_env * 0.16
-R += (drone + low_noise * -1) * drone_env * 0.16
+if not SFX_ONLY:
+    L += (drone + low_noise) * drone_env * 0.16
+    R += (drone + low_noise * -1) * drone_env * 0.16
 
 # ---------------------------------------------------------------- finale chord (D major, warm saw-ish)
 fs, fe = 85.9, DUR
@@ -157,7 +160,8 @@ for f0 in [73.42, 146.83, 185.0, 220.0, 293.66, 440.0]:
         chord += np.sin(2 * np.pi * f0 * h * ft + h) / (h * 1.3)
 cenv = np.clip(ft / 0.9, 0, 1) * np.clip((fe - fs - ft) / 1.2, 0, 1)
 chord = smooth(chord, 3) * cenv * 0.07
-add(chord, fs, 1.0)
+if not SFX_ONLY:
+    add(chord, fs, 1.0)
 # celebratory drum hits on the finale
 for k, tt in enumerate([86.5, 87.0, 87.6, 88.2]):
     add(taiko(0.9, 0.9), tt, 0.5)
@@ -165,11 +169,11 @@ for k, tt in enumerate([86.5, 87.0, 87.6, 88.2]):
 # ---------------------------------------------------------------- master
 mix = np.stack([L, R], axis=1)
 mix = np.tanh(mix * 1.1)
-mix *= 0.89 / np.max(np.abs(mix))
+mix *= (0.5 if SFX_ONLY else 0.89) / np.max(np.abs(mix))
 fade = np.clip((DUR - t) / 0.8, 0, 1)[:, None]
 mix *= fade
 pcm = (mix * 32767).astype(np.int16)
-with wave.open(os.path.join(HERE, 'out', 'soundtrack.wav'), 'wb') as w:
+with wave.open(os.path.join(HERE, 'out', 'soundtrack_sfx.wav' if SFX_ONLY else 'soundtrack.wav'), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(pcm.tobytes())
-print('wrote soundtrack.wav', pcm.shape)
+print('wrote', 'soundtrack_sfx.wav' if SFX_ONLY else 'soundtrack.wav', pcm.shape)
