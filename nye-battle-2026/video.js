@@ -26,36 +26,37 @@ const KGF = [
 ];
 
 // ---------------------------------------------------------------- timeline
+const BEAT = 0.6; // 100 BPM: every big hit lands on the music's beat grid
 const T = {
-  intro: 0, games: 4.5, score: 9, baahu: 14, kgf: 18, meet: 22,
-  cards: 24, CARD: 2.4, talk: 60, vs: 66, invite: 72.5, outro: 82, finale: 85.3, end: 90,
+  intro: 0, games: 4.5, score: 9, baahu: 14.1, kgf: 18.9, meet: 21.9,
+  cards: 23.85, CARD: 2.4, talk: 59.85, vs: 65.85, invite: 72.0, outro: 81.6, finale: 85.2, end: 90,
 };
 const DUR = T.end;
-const kgfCards = T.cards + BAAHU.length * T.CARD; // 40.8
+const kgfCards = T.cards + BAAHU.length * T.CARD; // 40.65
 
-// Cues drive both screen shake / flashes and the soundtrack (exported to audio builder).
+// Cues drive both screen shake / flashes and the sound effects (exported to the audio builder).
 const CUES = [];
 const cue = (t, type) => CUES.push({ t: +t.toFixed(3), type });
-cue(2.3, 'whoosh'); cue(2.3, 'boom');
-[4.8, 5.9, 7.0].forEach(t => cue(t, 'hit')); cue(8.1, 'hit');
-cue(9.3, 'whoosh'); cue(9.3, 'boom'); cue(12.0, 'boom');
-cue(14.3, 'whoosh'); cue(14.3, 'boom'); cue(15.3, 'hit');
-cue(18.3, 'whoosh'); cue(18.3, 'boom'); cue(19.3, 'hit');
-cue(22.35, 'whoosh'); cue(22.35, 'boom');
+cue(2.4, 'whoosh'); cue(2.4, 'boom');
+[4.8, 6.0, 7.2, 8.4].forEach(t => cue(t, 'hit'));
+cue(9.6, 'whoosh'); cue(9.6, 'boom'); cue(12.0, 'boom');
+cue(14.4, 'whoosh'); cue(14.4, 'boom'); cue(15.6, 'hit');
+cue(19.2, 'whoosh'); cue(19.2, 'boom'); cue(20.4, 'hit');
+cue(22.8, 'whoosh'); cue(22.8, 'boom');
 for (let i = 0; i < BAAHU.length + KGF.length; i++) {
   const t0 = T.cards + i * T.CARD;
   cue(t0, 'swish'); cue(t0 + 0.15, 'hit');
 }
-cue(60.1, 'hit'); cue(63.1, 'hit');
-cue(66.4, 'whoosh'); cue(66.4, 'boom'); cue(68.6, 'hit'); cue(70.0, 'hit');
-cue(73.0, 'whoosh'); cue(73.0, 'boom'); cue(73.35, 'hit');
-cue(74.3, 'hit'); cue(75.5, 'hit'); cue(76.6, 'hit'); cue(77.8, 'boom');
-cue(82.3, 'boom'); cue(84.0, 'hit'); cue(84.05, 'boing');
-cue(85.9, 'whoosh'); cue(85.9, 'boom');
+cue(60.0, 'hit'); cue(63.0, 'hit');
+cue(66.0, 'whoosh'); cue(66.0, 'boom'); cue(68.4, 'hit'); cue(69.6, 'hit');
+cue(72.6, 'whoosh'); cue(72.6, 'boom'); cue(73.2, 'hit');
+cue(74.4, 'hit'); cue(75.6, 'hit'); cue(76.8, 'hit'); cue(78.0, 'boom');
+cue(82.2, 'boom'); cue(84.0, 'hit'); cue(84.05, 'boing');
+cue(85.8, 'whoosh'); cue(85.8, 'boom');
 const FIREWORKS = [
-  [85.9, 300, 520, '255,200,80'], [86.4, 800, 420, '255,90,60'], [86.9, 540, 300, '255,240,180'],
-  [87.4, 220, 1450, '255,160,40'], [87.8, 860, 1380, '255,215,120'], [88.3, 540, 1600, '255,110,70'],
-  [88.7, 380, 360, '255,230,150'],
+  [85.8, 300, 520, '255,200,80'], [86.4, 800, 420, '255,90,60'], [87.0, 540, 300, '255,240,180'],
+  [87.6, 220, 1450, '255,160,40'], [88.2, 860, 1380, '255,215,120'], [88.8, 540, 1600, '255,110,70'],
+  [89.1, 380, 360, '255,230,150'],
 ];
 FIREWORKS.forEach(f => cue(f[0], 'firework'));
 CUES.sort((a, b) => a.t - b.t);
@@ -359,18 +360,18 @@ function divider(y, w, alpha = 1) {
 function sIntro(t) {
   bgDark(t);
   embers(t, 50, '255,140,40');
-  const a = prog(t, 0.3, 1.1) * (1 - prog(t, 1.9, 2.25));
+  const a = prog(t, 0.3, 1.1) * (1 - prog(t, 2.0, 2.35));
   text('OVER A LONG TIME...', W / 2, H / 2, 74, { font: 'Cinzel', weight: 900, ls: 8, alpha: a, color: '#e9d8b4' });
-  slam('TWO KINGDOMS', H / 2 - 90, 170, 2.3, t);
-  rise(t, 2.75, () => text('HAVE CLASHED.', W / 2, H / 2 + 80, 90, { font: 'Cinzel', weight: 900, ls: 10, color: '#f2e2bd' }));
+  slam('TWO KINGDOMS', H / 2 - 90, 170, 2.4, t);
+  rise(t, 2.85, () => text('HAVE CLASHED.', W / 2, H / 2 + 80, 90, { font: 'Cinzel', weight: 900, ls: 10, color: '#f2e2bd' }));
 }
 
 function sGames(t) {
   bgDark(t);
   embers(t, 50, '255,140,40');
-  const lines = [['OVER CHARADES.', 4.8], ['OVER PICTIONARY.', 5.9], ['OVER BOARD GAMES.', 7.0]];
+  const lines = [['OVER CHARADES.', 4.8], ['OVER PICTIONARY.', 6.0], ['OVER BOARD GAMES.', 7.2]];
   lines.forEach(([s, t0], i) => slam(s, 640 + i * 210, 130, t0, t, { from: 1.8 }));
-  rise(t, 8.1, () => {
+  rise(t, 8.4, () => {
     text('AND OVER WHO ATE', W / 2, 1310, 70, { font: 'Oswald', weight: 700, ls: 4 });
     gold('THE LAST SAMOSA.', W / 2, 1420, 120, { pal: ['#fff0d0', '#ff9b4a', '#c2410c', '#ffb36b', '#7c2d12'], glow: 'rgba(255,90,20,0.8)' });
   }, 0.3);
@@ -379,8 +380,8 @@ function sGames(t) {
 function sScore(t) {
   bgDark(t, '90,30,10');
   embers(t, 30, '255,140,40', 2);
-  slam('THE SCORE?', 470, 170, 9.3, t);
-  if (t > 9.5) {
+  slam('THE SCORE?', 470, 170, 9.6, t);
+  if (t > 9.8) {
     // flickering scoreboard
     ctx.save();
     const by = 760;
@@ -396,7 +397,7 @@ function sScore(t) {
     text('-', W / 2, by + 30, 100, { font: 'Anton' });
     ctx.restore();
   }
-  rise(t, 10.6, () => text('BOTH TEAMS SAY THEY WON.', W / 2, 1090, 76, { weight: 700, ls: 3 }));
+  rise(t, 10.8, () => text('BOTH TEAMS SAY THEY WON.', W / 2, 1090, 76, { weight: 700, ls: 3 }));
   slam('BOTH TEAMS', 1300, 130, 12.0, t, { pal: ['#fff0d0', '#ff7a45', '#b91c1c', '#ff9a6b', '#6b0f0f'], glow: 'rgba(255,60,20,0.8)' });
   slam('ARE LYING.', 1450, 150, 12.0, t, { pal: ['#fff0d0', '#ff7a45', '#b91c1c', '#ff9a6b', '#6b0f0f'], glow: 'rgba(255,60,20,0.8)' });
 }
@@ -405,9 +406,9 @@ function sTeamReveal(t, kind) {
   const t0 = kind === 'baahu' ? T.baahu : T.kgf;
   kind === 'baahu' ? bgBaahu(t) : bgKGF(t);
   crest(kind, W / 2, 640, 210, t, t0 + 0.3);
-  rise(t, t0 + 0.75, () => text(kind === 'baahu' ? 'FROM THE MIGHTY KINGDOM OF' : 'FROM THE GOLD MINES RISES',
+  rise(t, t0 + 0.9, () => text(kind === 'baahu' ? 'FROM THE MIGHTY KINGDOM OF' : 'FROM THE GOLD MINES RISES',
     W / 2, 1060, 54, { font: 'Cinzel', weight: 900, ls: 6, color: '#f6e7c4' }));
-  slam(kind === 'baahu' ? 'TEAM BAAHUBALI' : 'TEAM K.G.F', 1230, 190, t0 + 1.3, t);
+  slam(kind === 'baahu' ? 'TEAM BAAHUBALI' : 'TEAM K.G.F', 1230, 190, t0 + 1.5, t);
   rise(t, t0 + 2.1, () => text(kind === 'baahu' ? 'STRENGTH.  HONOUR.  SNACKS.' : 'GOLD.  GRIT.  ZERO CHILL.',
     W / 2, 1400, 62, { weight: 700, ls: 8, color: '#ffe6b0' }));
 }
@@ -415,8 +416,8 @@ function sTeamReveal(t, kind) {
 function sMeet(t) {
   bgDark(t, '140,70,10');
   embers(t, 70, '255,180,70', 3, 1.4);
-  rise(t, 22.05, () => text('NOW... MEET THE', W / 2, 800, 78, { font: 'Cinzel', weight: 900, ls: 10 }), 0.3);
-  slam('WARRIORS', 990, 250, 22.35, t);
+  rise(t, 22.5, () => text('NOW... MEET THE', W / 2, 800, 78, { font: 'Cinzel', weight: 900, ls: 10 }), 0.3);
+  slam('WARRIORS', 990, 250, 22.8, t);
 }
 
 function sCard(t, team, i) {
@@ -467,8 +468,8 @@ function quoteScene(t, team, t0, line1, quote) {
 }
 
 function sTalk(t) {
-  if (t < 63) quoteScene(t, 'baahu', 60, 'HAS A MESSAGE FOR TEAM KGF:', 'MINE ALL THE GOLD|YOU WANT.|THE TROPHY|STAYS WITH US.');
-  else quoteScene(t, 'kgf', 63, 'REPLIES:', "BRING SNACKS.|YOU'LL NEED|COMFORT FOOD.");
+  if (t < 62.85) quoteScene(t, 'baahu', 59.9, 'HAS A MESSAGE FOR TEAM KGF:', 'MINE ALL THE GOLD|YOU WANT.|THE TROPHY|STAYS WITH US.');
+  else quoteScene(t, 'kgf', 62.9, 'REPLIES:', "BRING SNACKS.|YOU'LL NEED|COMFORT FOOD.");
 }
 
 function sVS(t) {
@@ -486,8 +487,8 @@ function sVS(t) {
   BAAHU.forEach(([n], k) => rise(t, t0 + 0.35 + k * 0.12, () => text(n, 270, 380 + k * 92, 56, { weight: 700, ls: 3, maxW: 400 }), 0.3, 0));
   KGF.forEach(([n], k) => rise(t, t0 + 0.35 + k * 0.12, () => text(n, 810, 380 + k * 92, 56, { weight: 700, ls: 3, maxW: 400 }), 0.3, 0));
   // VS badge
-  if (t > t0 + 0.4) {
-    const p = prog(t, t0 + 0.4, t0 + 0.75);
+  if (t > t0 + 0.15) {
+    const p = prog(t, t0 + 0.15, t0 + 0.5);
     ctx.save(); ctx.translate(W / 2, 1180); ctx.scale(eBack(p), eBack(p)); ctx.rotate((1 - p) * -0.6);
     ctx.fillStyle = '#120806'; ctx.shadowColor = '#ffb020'; ctx.shadowBlur = 60;
     ctx.beginPath(); ctx.arc(0, 0, 130, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
@@ -495,11 +496,11 @@ function sVS(t) {
     gold('VS', 0, 6, 150);
     ctx.restore();
   }
-  if (t > 68.4) {
-    ctx.fillStyle = `rgba(0,0,0,${0.7 * prog(t, 68.4, 68.7)})`; ctx.fillRect(0, 1400, W, 290);
+  if (t > 68.2) {
+    ctx.fillStyle = `rgba(0,0,0,${0.7 * prog(t, 68.2, 68.5)})`; ctx.fillRect(0, 1400, W, 290);
   }
-  rise(t, 68.6, () => text('KGF:  "WE HAVE MORE WARRIORS."', W / 2, 1480, 58, { weight: 700, ls: 2, color: '#ffd770' }), 0.3);
-  rise(t, 70.0, () => text('BAAHUBALI:  "WE ONLY NEED SEVEN."', W / 2, 1600, 58, { weight: 700, ls: 2, color: '#ffb27a' }), 0.3);
+  rise(t, 68.4, () => text('KGF:  "WE HAVE MORE WARRIORS."', W / 2, 1480, 58, { weight: 700, ls: 2, color: '#ffd770' }), 0.3);
+  rise(t, 69.6, () => text('BAAHUBALI:  "WE ONLY NEED SEVEN."', W / 2, 1600, 58, { weight: 700, ls: 2, color: '#ffb27a' }), 0.3);
 }
 
 function pin(x, y, s) {
@@ -531,14 +532,14 @@ function sInvite(t) {
   rg.addColorStop(0, 'rgba(220,160,30,0.3)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
   embers(t, 60, '255,190,80', 4, 0.7);
-  rise(t, 72.6, () => text('YOU ARE SUMMONED TO', W / 2, 300, 56, { font: 'Cinzel', weight: 900, ls: 8 }), 0.35);
-  slam('31st: THE FINAL', 440, 140, 73.0, t);
-  slam('BATTLE', 620, 230, 73.35, t);
-  divider(770, 620 * eOut(prog(t, 73.6, 74.1)), prog(t, 73.6, 73.8));
-  rise(t, 74.3, () => gold('31 DECEMBER 2026', W / 2, 880, 92, { font: 'Cinzel', weight: 900, ls: 4 }), 0.35);
-  infoBox(290, 1090, 430, 210, 'WARRIORS ARRIVE', '5 PM', t, 75.5);
-  infoBox(790, 1090, 430, 210, 'BATTLE BEGINS', '6 PM SHARP', t, 76.6);
-  rise(t, 77.8, () => {
+  rise(t, 72.1, () => text('YOU ARE SUMMONED TO', W / 2, 300, 56, { font: 'Cinzel', weight: 900, ls: 8 }), 0.35);
+  slam('31st: THE FINAL', 440, 140, 72.6, t);
+  slam('BATTLE', 620, 230, 73.2, t);
+  divider(770, 620 * eOut(prog(t, 73.4, 73.9)), prog(t, 73.4, 73.6));
+  rise(t, 74.4, () => gold('31 DECEMBER 2026', W / 2, 880, 92, { font: 'Cinzel', weight: 900, ls: 4 }), 0.35);
+  infoBox(290, 1090, 430, 210, 'WARRIORS ARRIVE', '5 PM', t, 75.6);
+  infoBox(790, 1090, 430, 210, 'BATTLE BEGINS', '6 PM SHARP', t, 76.8);
+  rise(t, 78.0, () => {
     text('THE BATTLEFIELD', W / 2, 1300, 40, { weight: 700, ls: 10, color: '#ffcf80' });
     pin(W / 2, 1400, 60);
     gold('11 BLACKHEATH AVENUE', W / 2, 1530, 108, { maxW: 980 });
@@ -549,8 +550,8 @@ function sInvite(t) {
 function sOutro(t) {
   bgDark(t, '120,30,10');
   embers(t, 40, '255,140,40', 5);
-  slam('ATTENDANCE IS', 640, 130, 82.3, t);
-  slam('MANDATORY.', 790, 170, 82.3, t);
+  slam('ATTENDANCE IS', 640, 130, 82.2, t);
+  slam('MANDATORY.', 790, 170, 82.2, t);
   rise(t, 83.4, () => text('DESERTERS WILL BE ASSIGNED', W / 2, 1010, 60, { weight: 700, ls: 4 }), 0.3);
   slam('DISHWASHING DUTY.', 1150, 130, 84.0, t, { pal: ['#fff0d0', '#ff7a45', '#b91c1c', '#ff9a6b', '#6b0f0f'], glow: 'rgba(255,60,20,0.8)' });
   // a wobbling plate stack for comedy
@@ -601,8 +602,8 @@ function fireworks(t) {
 function sFinale(t) {
   bgDark(t, '140,80,10');
   fireworks(t);
-  rise(t, 85.5, () => text('SEE YOU ON THE', W / 2, 760, 76, { font: 'Cinzel', weight: 900, ls: 10 }), 0.3);
-  slam('BATTLEFIELD', 920, 200, 85.9, t);
+  rise(t, 85.4, () => text('SEE YOU ON THE', W / 2, 760, 76, { font: 'Cinzel', weight: 900, ls: 10 }), 0.3);
+  slam('BATTLEFIELD', 920, 200, 85.8, t);
   rise(t, 87.0, () => gold('HAPPY NEW YEAR 2027', W / 2, 1110, 80, { font: 'Cinzel', weight: 900, ls: 4 }), 0.4);
   rise(t, 87.6, () => text('TEAM BAAHUBALI   ⚔   TEAM K.G.F', W / 2, 1300, 48, { weight: 700, ls: 6, color: '#ffe6b0' }), 0.4);
 }

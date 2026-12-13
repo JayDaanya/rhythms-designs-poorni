@@ -6,7 +6,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 meta = json.load(open(os.path.join(HERE, 'out', 'cues.json')))
 SR = 44100
-SFX_ONLY = os.environ.get('SFX_ONLY') == '1'  # leave room for music added in a phone editor
+SFX_ONLY = os.environ.get('SFX_ONLY') == '1'
+WITH_SCORE = os.environ.get('WITH_SCORE') == '1'  # orchestral score supplies the drum hits and the gag  # leave room for music added in a phone editor
 DUR = meta['dur']
 N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
@@ -98,13 +99,13 @@ for c in meta['cues']:
     t, ty = c['t'], c['type']
     if ty == 'boom':
         add(boom(), t, 0.95)
-    elif ty == 'hit':
+    elif ty == 'hit' and not WITH_SCORE:
         add(taiko(1.0, 0.9), t, 0.75)
     elif ty == 'whoosh':
         w = whoosh(0.7); add(w, t - 0.7, 0.5, -0.3); add(whoosh(0.7), t - 0.7, 0.5, 0.3)
     elif ty == 'swish':
         add(swish(), t - 0.1, 0.45)
-    elif ty == 'boing':
+    elif ty == 'boing' and not WITH_SCORE:
         add(boing(), t, 0.6)
     elif ty == 'firework':
         add(firework(), t, 0.45, float(rng.uniform(-0.6, 0.6)))
@@ -173,7 +174,7 @@ mix *= (0.5 if SFX_ONLY else 0.89) / np.max(np.abs(mix))
 fade = np.clip((DUR - t) / 0.8, 0, 1)[:, None]
 mix *= fade
 pcm = (mix * 32767).astype(np.int16)
-with wave.open(os.path.join(HERE, 'out', 'soundtrack_sfx.wav' if SFX_ONLY else 'soundtrack.wav'), 'wb') as w:
+with wave.open(os.path.join(HERE, 'out', ('sfx_for_score.wav' if WITH_SCORE else 'soundtrack_sfx.wav') if SFX_ONLY else 'soundtrack.wav'), 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(pcm.tobytes())
-print('wrote', 'soundtrack_sfx.wav' if SFX_ONLY else 'soundtrack.wav', pcm.shape)
+print('wrote audio', pcm.shape)
