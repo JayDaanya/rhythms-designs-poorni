@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>NOC - Team Rajni vs Team Chiru</title>
+<style>
+@font-face{font-family:'Cinzel';font-weight:900;src:url(../fonts/Cinzel-Black.ttf)}
+@font-face{font-family:'Anton';src:url(../fonts/Anton.ttf)}
+@font-face{font-family:'Oswald';font-weight:500;src:url(../fonts/Oswald-Medium.ttf)}
+@font-face{font-family:'Oswald';font-weight:700;src:url(../fonts/Oswald-Bold.ttf)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;color:#2b1608;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;padding:13mm 14mm;
+  background:radial-gradient(ellipse at center,#fbf1d8 0%,#f3e0b4 70%,#e5c88c 100%);page-break-after:always}
+.page:last-child{page-break-after:auto}
+.frame{position:absolute;inset:6mm;border:2.5px solid #9c6b16;outline:1px solid #9c6b16;outline-offset:-5px;pointer-events:none}
+.corner{position:absolute;width:16mm;height:16mm;border:3px solid #7a1f12}
+.c1{top:4mm;left:4mm;border-right:none;border-bottom:none}.c2{top:4mm;right:4mm;border-left:none;border-bottom:none}
+.c3{bottom:4mm;left:4mm;border-right:none;border-top:none}.c4{bottom:4mm;right:4mm;border-left:none;border-top:none}
+.head{text-align:center}
+.kicker{font-family:'Oswald';font-weight:700;letter-spacing:4px;font-size:10.5pt;color:#7a1f12}
+h1{font-family:'Cinzel';font-weight:900;font-size:25pt;line-height:1.05;color:#5a1409;margin:2mm 0 1mm}
+.sub{font-family:'Cinzel';font-weight:900;font-size:10.5pt;color:#8a5a0c;letter-spacing:1px}
+.vs{font-family:'Anton';font-size:15pt;letter-spacing:1px;margin-top:2.5mm}
+.vs .b{color:#a3290f}.vs .k{color:#2b2218}.vs .x{color:#9c6b16;margin:0 3mm}
+.meta{font-family:'Oswald';font-weight:500;font-size:9.5pt;color:#5b3a12;letter-spacing:1px}
+.rule{height:2px;background:linear-gradient(90deg,transparent,#9c6b16,transparent);margin:3mm 0}
+.intro{font-size:10.5pt;line-height:1.45;margin-bottom:2mm}
+ol{counter-reset:c;list-style:none}
+li{counter-increment:c;position:relative;padding-left:9mm;font-size:9.6pt;line-height:1.4;margin-bottom:1.7mm}
+li::before{content:counter(c);position:absolute;left:0;top:0;width:6mm;height:6mm;border-radius:50%;background:#7a1f12;color:#fbe7b5;
+  font-family:'Oswald';font-weight:700;font-size:8.5pt;display:flex;align-items:center;justify-content:center}
+li b{font-family:'Oswald';font-weight:700;letter-spacing:.5px;color:#5a1409;font-size:9.8pt}
+.decl{font-style:italic;font-size:10pt;margin:2.5mm 0 3mm;text-align:center}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm 9mm;font-family:'Oswald';font-weight:500;font-size:9.5pt;color:#4a2a0c}
+.field{border-bottom:1.5px dotted #6b4210;height:9mm;display:flex;align-items:flex-end;padding-bottom:1mm}
+.teams{grid-column:1 / -1;display:flex;gap:7mm;align-items:center;letter-spacing:.5px}
+.box{display:inline-block;width:4mm;height:4mm;border:1.5px solid #4a2a0c;margin-right:1.5mm;vertical-align:-0.5mm}
+.thumb{position:absolute;right:16mm;bottom:20mm;width:27mm;height:31mm;border:1.5px dashed #6b4210;border-radius:3mm;
+  font-family:'Oswald';font-size:7.5pt;text-align:center;color:#6b4210;padding-top:21mm;line-height:1.2}
+.stamp{position:absolute;right:52mm;bottom:21mm;width:36mm;height:36mm;border-radius:50%;border:3px double #b3261e;color:#b3261e;
+  transform:rotate(-14deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:.78;
+  font-family:'Anton';font-size:12pt;line-height:1.05;letter-spacing:.5px}
+.stamp small{font-family:'Oswald';font-weight:700;font-size:6.5pt;letter-spacing:1px}
+.fine{position:absolute;left:14mm;right:50mm;bottom:11mm;font-size:7.3pt;color:#6b4a22;line-height:1.35}
+/* roster page */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:3mm}
+table{width:100%;border-collapse:collapse;font-family:'Oswald';font-weight:500;font-size:9pt}
+th{font-family:'Anton';font-weight:400;font-size:13pt;letter-spacing:1px;text-align:left;padding:2mm 2.5mm;color:#fbe7b5}
+.tb th{background:#8e2210}.tk th{background:#221b14;color:#ffd770}
+td{border-bottom:1px solid #b88a3e;padding:0 2.5mm;height:17mm;vertical-align:bottom;padding-bottom:1.2mm}
+td.n{font-weight:700;font-size:10.5pt;color:#3a1a06;width:30%}
+td small{display:block;font-size:6.8pt;color:#8a6a3a;letter-spacing:.5px;margin-bottom:auto}
+.qhead{font-family:'Oswald';font-weight:700;font-size:7pt;letter-spacing:1px;color:#8a6a3a;display:flex;justify-content:space-between;padding:1mm 2.5mm 0}
+.qh td{height:auto;border:none;padding:1.5mm 2.5mm 0;font-family:'Oswald';font-weight:700;font-size:7pt;letter-spacing:1px;color:#8a6a3a}
+td+td{border-left:1px dotted #d4b27a}
+.wit{margin-top:14mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;font-family:'Oswald';font-weight:500;font-size:9pt;color:#4a2a0c;text-align:center}
+.wit .field{justify-content:center}
+.note{text-align:center;font-size:9.5pt;font-style:italic;margin-top:5mm;color:#5b3a12}
+</style>
+</head>
+<style>
+.page.simple{padding:16mm 16mm}
+.simple h1{font-size:29pt;margin:3mm 0 2mm}
+.simple .vs{font-size:20pt;margin-top:4mm}
+.simple .vs .k{color:#7a1f12}
+.simple .intro{font-size:12.5pt;line-height:1.5;margin:4mm 0 5mm}
+.simple li{font-size:12pt;line-height:1.5;margin-bottom:4.5mm;padding-left:11mm}
+.simple li b{font-size:12.5pt}
+.simple li::before{width:7.5mm;height:7.5mm;font-size:10pt}
+.section{font-family:'Anton';font-size:15pt;letter-spacing:1.5px;color:#fbe7b5;background:#7a1f12;display:inline-block;padding:1mm 4mm;margin:2mm 0 4mm;border-radius:1.5mm}
+.simple .decl{font-size:12pt;margin:6mm 0 6mm}
+.simple .sign{font-size:11pt;gap:6mm 10mm}
+.simple .stamp{right:22mm;bottom:13mm;width:42mm;height:42mm;font-size:14pt}
+.simple .stamp small{font-size:7.5pt}
+.simple .fine{right:72mm;bottom:13mm;font-size:8.5pt}
+</style>
+<body>
+<section class="page simple">
+  <div class="frame"></div><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+  <div class="head">
+    <div class="kicker">OFFICIAL &amp; COMPLETELY BINDING (NOT REALLY)</div>
+    <h1>No Objection Certificate<br>&amp; Warrior's Waiver</h1>
+    <div class="sub">FOR PARTICIPATION IN "31st: THE FINAL BATTLE"</div>
+    <div class="vs"><span class="b">TEAM RAJNI</span><span class="x">⚔</span><span class="k">TEAM CHIRU</span></div>
+    <div class="meta">31 DECEMBER 2026 &nbsp;·&nbsp; 11 BLACKHEATH AVENUE &nbsp;·&nbsp; BATTLE BEGINS 6 PM SHARP</div>
+  </div>
+  <div class="rule"></div>
+  <p class="intro">I, the undersigned warrior, being of sound mind (or as sound as can be expected after two plates of biryani), agree that <b>the hosts are NOT responsible</b> for any of the following:</p>
+
+  <div class="section">HEALTH DAMAGE</div>
+  <ol>
+    <li><b>FRACTURES &amp; SPRAINS.</b> Diving for the last chair, over-acting in dumb charades, or attempting Rajni-style sunglasses flips and Chiru-style dance steps is done entirely at your own risk.</li>
+    <li><b>BLOOD LOSS.</b> Pictionary paper cuts, mosquito bites and nosebleeds from shouting answers at full volume are not the hosts' problem.</li>
+    <li><b>LIFE-THREATENING RISKS.</b> Laughing too hard, choking on a samosa mid-answer, or the shock of losing by one point at 11:59 PM is not covered.</li>
+  </ol>
+
+  <div class="section">PHONE SCREEN DAMAGE</div>
+  <ol start="4" style="counter-reset:c 3">
+    <li><b>CRACKED SCREENS.</b> Phones dropped while dancing, filming everyone's worst moves, or thrown in frustration after losing will not be repaired, replaced or sympathised with.</li>
+    <li><b>ZERO SYMPATHY.</b> No screen guard? No case? No complaints.</li>
+  </ol>
+
+  <p class="decl">I have read (or pretended to read) all of the above, and I am ready to fight.</p>
+  <div class="sign">
+    <div class="field">Warrior's name:</div>
+    <div class="field">Signature:</div>
+    <div class="teams"><span><span class="box"></span>Team Rajni</span><span><span class="box"></span>Team Chiru</span><span><span class="box"></span>Undecided (traitor)</span></div>
+  </div>
+  <div class="stamp"><small>CERTIFIED BY</small>THE HOSTS<small>NOT RESPONSIBLE<br>FOR ANYTHING</small></div>
+  <p class="fine">This certificate is a joke and has no legal value whatsoever. Please play safe, look out for each other and keep your phones in your pockets. Happy New Year 2027!</p>
+</section>
+</body>
+</html>
