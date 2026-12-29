@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>No Objection Certificate - 31st: The Final Battle</title>
+<style>
+@font-face{font-family:'Cinzel';font-weight:900;src:url(../fonts/Cinzel-Black.ttf)}
+@font-face{font-family:'Anton';src:url(../fonts/Anton.ttf)}
+@font-face{font-family:'Oswald';font-weight:500;src:url(../fonts/Oswald-Medium.ttf)}
+@font-face{font-family:'Oswald';font-weight:700;src:url(../fonts/Oswald-Bold.ttf)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;color:#2b1608;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;padding:13mm 14mm;
+  background:radial-gradient(ellipse at center,#fbf1d8 0%,#f3e0b4 70%,#e5c88c 100%);page-break-after:always}
+.page:last-child{page-break-after:auto}
+.frame{position:absolute;inset:6mm;border:2.5px solid #9c6b16;outline:1px solid #9c6b16;outline-offset:-5px;pointer-events:none}
+.corner{position:absolute;width:16mm;height:16mm;border:3px solid #7a1f12}
+.c1{top:4mm;left:4mm;border-right:none;border-bottom:none}.c2{top:4mm;right:4mm;border-left:none;border-bottom:none}
+.c3{bottom:4mm;left:4mm;border-right:none;border-top:none}.c4{bottom:4mm;right:4mm;border-left:none;border-top:none}
+.head{text-align:center}
+.kicker{font-family:'Oswald';font-weight:700;letter-spacing:4px;font-size:10.5pt;color:#7a1f12}
+h1{font-family:'Cinzel';font-weight:900;font-size:25pt;line-height:1.05;color:#5a1409;margin:2mm 0 1mm}
+.sub{font-family:'Cinzel';font-weight:900;font-size:10.5pt;color:#8a5a0c;letter-spacing:1px}
+.vs{font-family:'Anton';font-size:15pt;letter-spacing:1px;margin-top:2.5mm}
+.vs .b{color:#a3290f}.vs .k{color:#2b2218}.vs .x{color:#9c6b16;margin:0 3mm}
+.meta{font-family:'Oswald';font-weight:500;font-size:9.5pt;color:#5b3a12;letter-spacing:1px}
+.rule{height:2px;background:linear-gradient(90deg,transparent,#9c6b16,transparent);margin:3mm 0}
+.intro{font-size:10.5pt;line-height:1.45;margin-bottom:2mm}
+ol{counter-reset:c;list-style:none}
+li{counter-increment:c;position:relative;padding-left:9mm;font-size:9.6pt;line-height:1.4;margin-bottom:1.7mm}
+li::before{content:counter(c);position:absolute;left:0;top:0;width:6mm;height:6mm;border-radius:50%;background:#7a1f12;color:#fbe7b5;
+  font-family:'Oswald';font-weight:700;font-size:8.5pt;display:flex;align-items:center;justify-content:center}
+li b{font-family:'Oswald';font-weight:700;letter-spacing:.5px;color:#5a1409;font-size:9.8pt}
+.decl{font-style:italic;font-size:10pt;margin:2.5mm 0 3mm;text-align:center}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm 9mm;font-family:'Oswald';font-weight:500;font-size:9.5pt;color:#4a2a0c}
+.field{border-bottom:1.5px dotted #6b4210;height:9mm;display:flex;align-items:flex-end;padding-bottom:1mm}
+.teams{grid-column:1 / -1;display:flex;gap:7mm;align-items:center;letter-spacing:.5px}
+.box{display:inline-block;width:4mm;height:4mm;border:1.5px solid #4a2a0c;margin-right:1.5mm;vertical-align:-0.5mm}
+.thumb{position:absolute;right:16mm;bottom:20mm;width:27mm;height:31mm;border:1.5px dashed #6b4210;border-radius:3mm;
+  font-family:'Oswald';font-size:7.5pt;text-align:center;color:#6b4210;padding-top:21mm;line-height:1.2}
+.stamp{position:absolute;right:52mm;bottom:21mm;width:36mm;height:36mm;border-radius:50%;border:3px double #b3261e;color:#b3261e;
+  transform:rotate(-14deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:.78;
+  font-family:'Anton';font-size:12pt;line-height:1.05;letter-spacing:.5px}
+.stamp small{font-family:'Oswald';font-weight:700;font-size:6.5pt;letter-spacing:1px}
+.fine{position:absolute;left:14mm;right:50mm;bottom:11mm;font-size:7.3pt;color:#6b4a22;line-height:1.35}
+/* roster page */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:3mm}
+table{width:100%;border-collapse:collapse;font-family:'Oswald';font-weight:500;font-size:9pt}
+th{font-family:'Anton';font-weight:400;font-size:13pt;letter-spacing:1px;text-align:left;padding:2mm 2.5mm;color:#fbe7b5}
+.tb th{background:#8e2210}.tk th{background:#221b14;color:#ffd770}
+td{border-bottom:1px solid #b88a3e;padding:0 2.5mm;height:17mm;vertical-align:bottom;padding-bottom:1.2mm}
+td.n{font-weight:700;font-size:10.5pt;color:#3a1a06;width:30%}
+td small{display:block;font-size:6.8pt;color:#8a6a3a;letter-spacing:.5px;margin-bottom:auto}
+.qhead{font-family:'Oswald';font-weight:700;font-size:7pt;letter-spacing:1px;color:#8a6a3a;display:flex;justify-content:space-between;padding:1mm 2.5mm 0}
+.qh td{height:auto;border:none;padding:1.5mm 2.5mm 0;font-family:'Oswald';font-weight:700;font-size:7pt;letter-spacing:1px;color:#8a6a3a}
+td+td{border-left:1px dotted #d4b27a}
+.wit{margin-top:14mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;font-family:'Oswald';font-weight:500;font-size:9pt;color:#4a2a0c;text-align:center}
+.wit .field{justify-content:center}
+.note{text-align:center;font-size:9.5pt;font-style:italic;margin-top:5mm;color:#5b3a12}
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1: THE NOC ============================== -->
+<section class="page">
+  <div class="frame"></div><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+  <div class="head">
+    <div class="kicker">OFFICIAL &amp; COMPLETELY BINDING (NOT REALLY)</div>
+    <h1>No Objection Certificate<br>&amp; Warrior's Waiver</h1>
+    <div class="sub">FOR PARTICIPATION IN "31st: THE FINAL BATTLE"</div>
+    <div class="vs"><span class="b">TEAM BAAHUBALI</span><span class="x">⚔</span><span class="k">TEAM K.G.F</span></div>
+    <div class="meta">31 DECEMBER 2026 &nbsp;·&nbsp; 11 BLACKHEATH AVENUE &nbsp;·&nbsp; ARRIVE 5 PM &nbsp;·&nbsp; BATTLE 6 PM SHARP</div>
+  </div>
+  <div class="stamp"><small>CERTIFIED BY</small>THE HOSTS<small>NOT RESPONSIBLE<br>FOR ANYTHING</small></div>
+  <div class="rule"></div>
+  <p class="intro">I, the undersigned warrior, being of sound mind (or as sound as can be expected after two plates of biryani), hereby declare that I am entering the battlefield of my own free will and <i>not</i> because I was bribed with dessert. I solemnly agree that:</p>
+  <ol>
+    <li><b>FRACTURES &amp; INJURIES.</b> The hosts are not responsible for any fracture, sprain, pulled hamstring or twisted ankle, including those suffered while diving for the last chair in musical chairs or acting out "Jurassic Park" too enthusiastically in dumb charades.</li>
+    <li><b>BLOOD LOSS.</b> This covers, but is not limited to, Pictionary paper cuts, balloon-popping injuries, mosquito bites in the garden and nosebleeds caused by shouting answers at full volume.</li>
+    <li><b>LIFE-THREATENING RISKS.</b> The hosts accept no liability for near-death experiences such as laughing too hard, choking on a samosa mid-answer, the death stare of the opposing team, or losing by one point at 11:59 PM.</li>
+    <li><b>EMOTIONAL DAMAGE.</b> The losing team is entitled to no compensation, no counselling and no rematch until next 31st. Sulking is permitted for a maximum of 10 minutes.</li>
+    <li><b>THE SCOREBOARD.</b> All scoring disputes will be settled by the hosts, whose decision is final, binding and quite possibly biased. Appeals may be submitted in writing and will be used as Pictionary paper.</li>
+    <li><b>FOOD-RELATED INCIDENTS.</b> The hosts are not liable for overeating, food comas, or the Great Last Samosa Dispute. Whoever eats it must accept the consequences.</li>
+    <li><b>LITTLE WARRIORS.</b> Parents remain fully responsible for their own children, especially after sugar intake following 9 PM. The hosts will not be held responsible for any child who refuses to go home.</li>
+    <li><b>PROPERTY DAMAGE.</b> Broken glasses, cracked phone screens and lost TV remotes will be repaid in hours of dishwashing duty.</li>
+    <li><b>DESERTION.</b> Any warrior who leaves before midnight is automatically assigned dishwashing duty and will be remembered as a traitor in the WhatsApp group.</li>
+    <li><b>EVIDENCE.</b> Any embarrassing dance moves, falls or celebrations caught on camera may be used as WhatsApp group content for at least the next 12 months.</li>
+  </ol>
+  <p class="decl">I have read (or pretended to read) all of the above, and I am ready to fight.</p>
+  <div class="sign">
+    <div class="field">Warrior's name:</div>
+    <div class="field">Signature:</div>
+    <div class="teams"><span><span class="box"></span>Team Baahubali</span><span><span class="box"></span>Team K.G.F</span><span><span class="box"></span>Undecided (traitor)</span></div>
+    <div class="field">Witness (must be from the OPPOSING team):</div>
+    <div class="field">Date: 31 / 12 / 2026</div>
+  </div>
+  <div class="thumb">Thumbprint<br>(little warriors)</div>
+  <p class="fine">This certificate is a joke and has no legal value whatsoever. Please play safe, look out for each other and drink plenty of water. Happy New Year 2027!</p>
+</section>
+
+<!-- ============================== PAGE 2: GROUP ROSTER ============================== -->
+<section class="page">
+  <div class="frame"></div><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+  <div class="head">
+    <div class="kicker">ANNEXURE A</div>
+    <h1>The Battle Roster</h1>
+    <div class="sub">BY SIGNING BELOW, EACH WARRIOR ACCEPTS ALL TEN TERMS OF THE NO OBJECTION CERTIFICATE</div>
+  </div>
+  <div class="rule"></div>
+  <div class="cols">
+    <div>
+      <table class="tb">
+        <tr><th colspan="3">TEAM BAAHUBALI</th></tr>
+        <tr class="qh"><td style="width:30%">WARRIOR</td><td style="width:38%">MOST LIKELY INJURY</td><td>SIGNATURE</td></tr>
+        <tr><td class="n">SRINI</td><td></td><td></td></tr>
+        <tr><td class="n">RAGHU</td><td></td><td></td></tr>
+        <tr><td class="n">SARITHA</td><td></td><td></td></tr>
+        <tr><td class="n">CHANDANA</td><td></td><td></td></tr>
+        <tr><td class="n">DAANYA</td><td></td><td></td></tr>
+        <tr><td class="n">CHABBU</td><td></td><td></td></tr>
+        <tr><td class="n">ABHINAV</td><td></td><td></td></tr>
+        <tr><td class="n" style="color:#8a6a3a;font-weight:500">Late entry</td><td></td><td></td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="tk">
+        <tr><th colspan="3">TEAM K.G.F</th></tr>
+        <tr class="qh"><td style="width:30%">WARRIOR</td><td style="width:38%">MOST LIKELY INJURY</td><td>SIGNATURE</td></tr>
+        <tr><td class="n">YUVRAJ</td><td></td><td></td></tr>
+        <tr><td class="n">SATHISH</td><td></td><td></td></tr>
+        <tr><td class="n">VANDANA</td><td></td><td></td></tr>
+        <tr><td class="n">JAYESH</td><td></td><td></td></tr>
+        <tr><td class="n">POORNI</td><td></td><td></td></tr>
+        <tr><td class="n">AASHI</td><td></td><td></td></tr>
+        <tr><td class="n">PRANAV</td><td></td><td></td></tr>
+        <tr><td class="n">MEGHANA</td><td></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">Suggested injuries: "Charades elbow", "Pictionary wrist", "Musical-chairs knee", "Antakshari throat", "Samosa overdose", "Bruised ego".</p>
+  <div class="wit">
+    <div><div class="field"></div>Chief Host</div>
+    <div><div class="field"></div>Team Baahubali Captain</div>
+    <div><div class="field"></div>Team K.G.F Captain</div>
+  </div>
+  <div class="stamp" style="bottom:12mm;right:auto;left:50%;margin-left:-18mm;transform:rotate(8deg)"><small>SEALED ON</small>31 DEC<small>NO REFUNDS<br>NO REMATCHES</small></div>
+</section>
+
+</body>
+</html>
